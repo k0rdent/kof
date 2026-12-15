@@ -7,7 +7,7 @@ regionless:
 
 cert-manager:
   enabled: true
-  template: cert-manager-v1-19-3
+  template: cert-manager-v1-19-6
   cluster-issuer:
     provider: letsencrypt
 
@@ -19,7 +19,7 @@ ingress-nginx:
 # -- envoy-gateway helm chart.
 envoy-gateway:
   enabled: true
-  template: gateway-helm-v1-7-2
+  template: gateway-helm-v1-7-5
   values: {}
 
 gateway:

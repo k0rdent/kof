@@ -1,6 +1,6 @@
 cert-manager:
   enabled: true
-  template: cert-manager-v1-19-3
+  template: cert-manager-v1-19-6
 
 collectors:
   resources:

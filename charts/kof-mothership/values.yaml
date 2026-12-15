@@ -53,7 +53,7 @@ cert-manager-service-template:
     name: cert-manager
     spec:
       url: oci://quay.io/jetstack/charts
-  chart: cert-manager:v1.19.3
+  chart: cert-manager:v1.19.6
   namespace: kcm-system
   enabled: true
 
@@ -73,7 +73,7 @@ envoy-gateway-service-template:
     name: envoy-gateway
     spec:
       url: oci://docker.io/envoyproxy
-  chart: gateway-helm:v1.7.2
+  chart: gateway-helm:v1.7.5
   namespace: kcm-system
 
 # -- Config of `ServiceTemplate` to use `victoria-metrics-operator` in `MultiClusterService`.

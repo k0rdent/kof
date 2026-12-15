@@ -38,11 +38,17 @@ jobs:
           cache: false
       - name: "[Latest KCM Release] Get version"
         id: kcm_release
-        uses: pozetroninc/github-action-get-latest-release@master
+        uses: actions/github-script@v9
         with:
-          owner: k0rdent
-          repo: kcm
-          excludes: prerelease, draft
+          # Latest release in this release branch's own line (release/v1.10.0)
+          script: |
+            const line = { kcm: 'v1.10.', kof: 'v1.10.', istio: 'v0.6.' };
+            const repo = 'kcm';
+            const releases = await github.paginate(github.rest.repos.listReleases, { owner: 'k0rdent', repo });
+            const latest = releases.find(r => !r.draft && !r.prerelease && r.tag_name.startsWith(line[repo]));
+            if (!latest) { core.setFailed(`no ${line[repo]}x release of k0rdent/${repo}`); return; }
+            core.info(`${repo}: ${latest.tag_name}`);
+            core.setOutput('release', latest.tag_name);
       - name: "[PR] Install KOF CLI"
         run: |
           make cli-install

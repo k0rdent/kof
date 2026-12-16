@@ -1138,14 +1138,10 @@ opentelemetry-kube-stack:
     additionalContainers: []
     affinity: {}
     annotations: {}
-    args:
-      # NOTE: Keep resource detection error propagation disabled by default.
-      # This prevents collectors from failing hard when cloud metadata endpoints
-      # (EC2, GCP, Azure, etc.) are unreachable or misconfigured, which is common
-      # in hybrid/on‑prem and restricted-network environments. Set this to `true`
-      # if you need stricter error handling from the resourcedetection processor
-      # for troubleshooting purposes.
-      feature-gates: -processor.resourcedetection.propagateerrors
+    # NOTE: collector-contrib 0.167.0 removed the processor.resourcedetection.propagateerrors
+    # feature gate (error propagation is now always on), and an unknown gate stops the collector.
+    # kof only uses the env and system detectors, which do not call cloud metadata endpoints.
+    args: {}
     autoscaler: {}
     clusterRoleBinding:
       clusterRoleName: ""

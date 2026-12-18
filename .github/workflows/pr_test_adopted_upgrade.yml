@@ -28,7 +28,7 @@ jobs:
         with:
           # Latest release in this release branch's own line (release/v1.10.0)
           script: |
-            const line = { kcm: 'v1.10.', kof: 'v1.10.', istio: 'v0.6.' };
+            const line = { kcm: 'v1.10.', kof: 'v1.10.', istio: 'v0.6.0' };
             const repo = '${{ matrix.target }}';
             const releases = await github.paginate(github.rest.repos.listReleases, { owner: 'k0rdent', repo });
             const latest = releases.find(r => !r.draft && !r.prerelease && r.tag_name.startsWith(line[repo]));

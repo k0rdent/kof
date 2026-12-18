@@ -24,17 +24,29 @@ jobs:
       - name: "[PR] Shared setup"
         uses: ./.github/actions/shared-setup
       - id: kof_release
-        uses: pozetroninc/github-action-get-latest-release@master
+        uses: actions/github-script@v9
         with:
-          owner: k0rdent
-          repo: kof
-          excludes: prerelease, draft
+          # Latest release in this release branch's own line (release/v1.10.0)
+          script: |
+            const line = { kcm: 'v1.10.', kof: 'v1.10.', istio: 'v0.6.0' };
+            const repo = 'kof';
+            const releases = await github.paginate(github.rest.repos.listReleases, { owner: 'k0rdent', repo });
+            const latest = releases.find(r => !r.draft && !r.prerelease && r.tag_name.startsWith(line[repo]));
+            if (!latest) { core.setFailed(`no ${line[repo]}x release of k0rdent/${repo}`); return; }
+            core.info(`${repo}: ${latest.tag_name}`);
+            core.setOutput('release', latest.tag_name);
       - id: kcm_release
-        uses: pozetroninc/github-action-get-latest-release@master
+        uses: actions/github-script@v9
         with:
-          owner: k0rdent
-          repo: kcm
-          excludes: prerelease, draft
+          # Latest release in this release branch's own line (release/v1.10.0)
+          script: |
+            const line = { kcm: 'v1.10.', kof: 'v1.10.', istio: 'v0.6.0' };
+            const repo = 'kcm';
+            const releases = await github.paginate(github.rest.repos.listReleases, { owner: 'k0rdent', repo });
+            const latest = releases.find(r => !r.draft && !r.prerelease && r.tag_name.startsWith(line[repo]));
+            if (!latest) { core.setFailed(`no ${line[repo]}x release of k0rdent/${repo}`); return; }
+            core.info(`${repo}: ${latest.tag_name}`);
+            core.setOutput('release', latest.tag_name);
       - name: "[Latest Release] Checkout"
         uses: actions/checkout@v6
         with:
@@ -112,7 +124,9 @@ jobs:
       - name: "[Main KCM Branch] Get CI chart version"
         id: main-kcm-chart-version
         run: |
-          KCM_VERSION="$(git -C kcm-repo describe --tags --always)"
+          # On a release branch the CI SHA can be past the last tag (e.g. v1.10.0-3-g...): no
+          # release.yaml or Release object exists for that, so upgrade to the tag itself.
+          KCM_VERSION="$(git -C kcm-repo describe --tags --abbrev=0)"
           KCM_VERSION="${KCM_VERSION#v}"
           echo "version=$KCM_VERSION" >> "$GITHUB_OUTPUT"
       - name: Upgrade KCM

@@ -1,7 +1,7 @@
-FROM otel/opentelemetry-collector-contrib:0.143.0 AS orig
+FROM otel/opentelemetry-collector-contrib:0.167.0 AS orig
 
 FROM linuxcontainers/debian-slim:latest
-RUN apt-get -y update && apt-get -y install systemd ca-certificates && apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN apt-get -y update && apt-get -y upgrade && apt-get -y install systemd ca-certificates && apt-get clean && rm -rf /var/lib/apt/lists/*
 ARG USER_UID=10001
 ARG USER_GID=10001
 RUN groupadd --gid ${USER_GID} oteluser && \

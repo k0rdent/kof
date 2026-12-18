@@ -124,7 +124,9 @@ jobs:
       - name: "[Main KCM Branch] Get CI chart version"
         id: main-kcm-chart-version
         run: |
-          KCM_VERSION="$(git -C kcm-repo describe --tags --always)"
+          # On a release branch the CI SHA can be past the last tag (e.g. v1.10.0-3-g...): no
+          # release.yaml or Release object exists for that, so upgrade to the tag itself.
+          KCM_VERSION="$(git -C kcm-repo describe --tags --abbrev=0)"
           KCM_VERSION="${KCM_VERSION#v}"
           echo "version=$KCM_VERSION" >> "$GITHUB_OUTPUT"
       - name: Upgrade KCM
